@@ -1,4 +1,21 @@
 import type { Trade } from "@/db/schema";
+import ScreenshotField from "@/components/screenshot-field";
+import NumericInput from "@/components/numeric-input";
+import DateInput from "@/components/date-input";
+
+function Required() {
+  return (
+    <span className="text-red-600" aria-hidden="true">
+      {" "}
+      *
+    </span>
+  );
+}
+
+function trimNumber(value: string | null | undefined) {
+  if (!value) return "";
+  return value.includes(".") ? value.replace(/\.?0+$/, "") : value;
+}
 
 function toDateInputValue(date: Date | null | undefined) {
   if (!date) return "";
@@ -7,26 +24,40 @@ function toDateInputValue(date: Date | null | undefined) {
 
 export default function TradeForm({
   trade,
+  hasScreenshot,
   action,
 }: {
   trade?: Trade;
+  hasScreenshot?: boolean;
   action: (formData: FormData) => void;
 }) {
   return (
     <form action={action} className="flex max-w-lg flex-col gap-4">
+      <p className="text-xs text-gray-500">
+        <span className="text-red-600">*</span> Required
+      </p>
+
       <div className="grid grid-cols-2 gap-4">
         <label className="flex flex-col gap-1 text-sm">
-          Ticker
+          <span>
+            Ticker
+            <Required />
+          </span>
           <input
             name="ticker"
             required
+            autoCapitalize="characters"
+            spellCheck={false}
             defaultValue={trade?.ticker}
             placeholder="AAPL"
-            className="rounded border px-3 py-2"
+            className="rounded border px-3 py-2 uppercase"
           />
         </label>
         <label className="flex flex-col gap-1 text-sm">
-          Side
+          <span>
+            Side
+            <Required />
+          </span>
           <select
             name="side"
             defaultValue={trade?.side ?? "long"}
@@ -40,62 +71,64 @@ export default function TradeForm({
 
       <div className="grid grid-cols-2 gap-4">
         <label className="flex flex-col gap-1 text-sm">
-          Quantity
-          <input
+          <span>
+            Quantity
+            <Required />
+          </span>
+          <NumericInput
             name="quantity"
-            type="number"
-            step="any"
-            min="0"
             required
-            defaultValue={trade?.quantity}
-            className="rounded border px-3 py-2"
+            defaultValue={trimNumber(trade?.quantity)}
           />
         </label>
         <label className="flex flex-col gap-1 text-sm">
           Entry price
-          <input
+          <NumericInput
             name="entryPrice"
-            type="number"
-            step="any"
-            min="0"
-            required
-            defaultValue={trade?.entryPrice}
-            className="rounded border px-3 py-2"
+            defaultValue={trimNumber(trade?.entryPrice)}
           />
         </label>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
         <label className="flex flex-col gap-1 text-sm">
-          Entry date
-          <input
+          <span>
+            Entry date
+            <Required />
+          </span>
+          <DateInput
             name="entryDate"
-            type="date"
             required
             defaultValue={toDateInputValue(trade?.entryDate)}
-            className="rounded border px-3 py-2"
           />
         </label>
         <label className="flex flex-col gap-1 text-sm">
-          Exit price (optional)
-          <input
+          Exit price
+          <NumericInput
             name="exitPrice"
-            type="number"
-            step="any"
-            min="0"
-            defaultValue={trade?.exitPrice ?? ""}
-            className="rounded border px-3 py-2"
+            defaultValue={trimNumber(trade?.exitPrice)}
           />
         </label>
       </div>
 
       <label className="flex flex-col gap-1 text-sm">
         Exit date (optional)
-        <input
+        <DateInput
           name="exitDate"
-          type="date"
           defaultValue={toDateInputValue(trade?.exitDate)}
-          className="rounded border px-3 py-2"
+        />
+      </label>
+
+      <label className="flex flex-col gap-1 text-sm">
+        <span>
+          P&amp;L ($)
+          <Required />
+        </span>
+        <NumericInput
+          name="pnl"
+          required
+          allowNegative
+          defaultValue={trimNumber(trade?.pnl)}
         />
       </label>
 
@@ -108,6 +141,10 @@ export default function TradeForm({
           className="rounded border px-3 py-2"
         />
       </label>
+
+      <ScreenshotField
+        existingUrl={trade && hasScreenshot ? `/trades/${trade.id}/screenshot` : undefined}
+      />
 
       <button
         type="submit"

@@ -1,11 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import type { Trade } from "@/db/schema";
+import { formatNumber } from "@/lib/format";
 import { tradePnl } from "@/lib/trade-math";
-
-function formatNumber(value: string) {
-  return Number(value).toLocaleString(undefined, { maximumFractionDigits: 4 });
-}
 
 export default function DayTradesModal({
   date,
@@ -52,10 +50,16 @@ export default function DayTradesModal({
               const pnl = tradePnl(trade);
               return (
                 <tr key={trade.id} className="border-t">
-                  <td className="px-3 py-2 font-medium">{trade.ticker}</td>
+                  <td className="px-3 py-2 font-medium">
+                    <Link href={`/trades/${trade.id}`} className="underline">
+                      {trade.ticker}
+                    </Link>
+                  </td>
                   <td className="px-3 py-2 capitalize">{trade.side}</td>
                   <td className="px-3 py-2">{formatNumber(trade.quantity)}</td>
-                  <td className="px-3 py-2">{formatNumber(trade.entryPrice)}</td>
+                  <td className="px-3 py-2">
+                    {trade.entryPrice ? formatNumber(trade.entryPrice) : "—"}
+                  </td>
                   <td className="px-3 py-2">
                     {trade.exitPrice ? formatNumber(trade.exitPrice) : "—"}
                   </td>

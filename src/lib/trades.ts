@@ -1,6 +1,6 @@
-import { and, desc, eq, gte, isNotNull, lte } from "drizzle-orm";
+import { and, desc, eq, gte, isNotNull, lte, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { trades, type Trade } from "@/db/schema";
+import { trades, tradeScreenshots, type Trade } from "@/db/schema";
 import { tradePnl } from "./trade-math";
 
 export { tradePnl } from "./trade-math";
@@ -33,6 +33,7 @@ export async function getTradesClosedInRange(
 ) {
   const end = new Date(range.to);
   end.setHours(23, 59, 59, 999);
+  const closeDate = sql`coalesce(${trades.exitDate}, ${trades.entryDate})`;
 
   return db
     .select()
@@ -40,12 +41,12 @@ export async function getTradesClosedInRange(
     .where(
       and(
         eq(trades.userId, userId),
-        isNotNull(trades.exitDate),
-        gte(trades.exitDate, new Date(range.from)),
-        lte(trades.exitDate, end),
+        isNotNull(trades.pnl),
+        gte(closeDate, new Date(range.from).toISOString()),
+        lte(closeDate, end.toISOString()),
       ),
     )
-    .orderBy(trades.exitDate);
+    .orderBy(closeDate);
 }
 
 export async function getTradeById(userId: string, id: string) {
@@ -54,6 +55,14 @@ export async function getTradeById(userId: string, id: string) {
     .from(trades)
     .where(and(eq(trades.id, id), eq(trades.userId, userId)));
   return rows[0] ?? null;
+}
+
+export async function tradeHasScreenshot(tradeId: string) {
+  const rows = await db
+    .select({ tradeId: tradeScreenshots.tradeId })
+    .from(tradeScreenshots)
+    .where(eq(tradeScreenshots.tradeId, tradeId));
+  return rows.length > 0;
 }
 
 export interface TradeStats {
@@ -68,7 +77,7 @@ export interface TradeStats {
 
 export function computeStats(allTrades: Trade[]): TradeStats {
   const closed = allTrades
-    .filter((t) => t.exitPrice !== null)
+    .filter((t) => t.pnl !== null)
     .sort(
       (a, b) =>
         (a.exitDate ?? a.entryDate).getTime() -
@@ -116,8 +125,8 @@ export function bucketTradesByDay(closedTrades: Trade[]): Map<string, DayBucket>
   const buckets = new Map<string, DayBucket>();
 
   for (const trade of closedTrades) {
-    if (!trade.exitDate) continue;
-    const key = trade.exitDate.toISOString().slice(0, 10);
+    const closeDate = trade.exitDate ?? trade.entryDate;
+    const key = closeDate.toISOString().slice(0, 10);
     const pnl = tradePnl(trade) ?? 0;
 
     const existing = buckets.get(key);

@@ -2,12 +2,9 @@ import { auth } from "@clerk/nextjs/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import DateRangeFilter from "@/components/date-range-filter";
+import { formatNumber } from "@/lib/format";
 import { getTrades, tradePnl } from "@/lib/trades";
 import { deleteTrade } from "./actions";
-
-function formatNumber(value: string) {
-  return Number(value).toLocaleString(undefined, { maximumFractionDigits: 4 });
-}
 
 export default async function TradesPage({
   searchParams,
@@ -58,10 +55,16 @@ export default async function TradesPage({
               const pnl = tradePnl(trade);
               return (
                 <tr key={trade.id} className="border-t">
-                  <td className="px-3 py-2 font-medium">{trade.ticker}</td>
+                  <td className="px-3 py-2 font-medium">
+                    <Link href={`/trades/${trade.id}`} className="hover:underline">
+                      {trade.ticker}
+                    </Link>
+                  </td>
                   <td className="px-3 py-2 capitalize">{trade.side}</td>
                   <td className="px-3 py-2">{formatNumber(trade.quantity)}</td>
-                  <td className="px-3 py-2">{formatNumber(trade.entryPrice)}</td>
+                  <td className="px-3 py-2">
+                    {trade.entryPrice ? formatNumber(trade.entryPrice) : "—"}
+                  </td>
                   <td className="px-3 py-2">
                     {trade.exitPrice ? formatNumber(trade.exitPrice) : "—"}
                   </td>
@@ -81,6 +84,12 @@ export default async function TradesPage({
                   </td>
                   <td className="px-3 py-2 text-right">
                     <div className="flex justify-end gap-2">
+                      <Link
+                        href={`/trades/${trade.id}`}
+                        className="text-gray-600 hover:underline"
+                      >
+                        View
+                      </Link>
                       <Link
                         href={`/trades/${trade.id}/edit`}
                         className="text-gray-600 hover:underline"
