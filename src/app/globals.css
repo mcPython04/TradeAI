@@ -1,26 +1,154 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* "Warm journal" design tokens. */
+@theme {
+  --color-paper: #f7f3ec;
+  --color-surface: #fffdf9;
+  --color-ink: #2b2620;
+  --color-muted: #675e52;
+  --color-faint: #a79e8f;
+  --color-line: #e5ddcf;
+  --color-field: #8f8475;
+  --color-subtle: #f2ede3;
+  --color-hover: #ece5d8;
+  --color-accent: #6b3a5b;
+  --color-accent-strong: #552d48;
+  --color-profit: #216a39;
+  --color-profit-bg: #e8f1e4;
+  --color-profit-hover: #dbe9d5;
+  --color-profit-line: #4f8f5e;
+  --color-loss: #ae302a;
+  --color-loss-bg: #f8e6e1;
+  --color-loss-hover: #f2d8d1;
+  --color-loss-line: #c4685f;
+  --radius-card: 14px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: light;
+}
+
+@layer base {
+  /* Tailwind v4 borders default to the text color; keep them soft instead. */
+  *,
+  ::before,
+  ::after,
+  ::file-selector-button {
+    border-color: var(--color-line);
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .page-title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--color-line);
+    border-radius: 9999px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 150ms;
+  }
+
+  .btn:hover {
+    background: var(--color-hover);
+  }
+
+  .btn-primary {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-strong);
+  }
+
+  .btn-sm {
+    min-height: 32px;
+    padding: 0 12px;
+  }
+
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+
+  .popover {
+    box-shadow: 0 12px 32px rgb(43 38 32 / 0.14);
+  }
+
+  .eyebrow {
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .field {
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--color-field);
+    border-radius: 10px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .data-table {
+    width: 100%;
+    overflow: clip;
+    border: 1px solid var(--color-line);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    font-size: 14px;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .data-table th {
+    padding: 12px;
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .data-table td {
+    padding: 14px 12px;
+    border-top: 1px solid var(--color-line);
+    white-space: nowrap;
+  }
 }

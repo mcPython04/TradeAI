@@ -1,18 +1,36 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { ClerkProvider, Show, SignInButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
+import NavLink from "@/components/nav-link";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sourceSans = Source_Sans_3({
+  variable: "--font-source-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
   subsets: ["latin"],
 });
+
+// Keeps Clerk's sign-in, sign-up and user menu in step with globals.css.
+const clerkAppearance = {
+  variables: {
+    colorPrimary: "#6b3a5b",
+    colorPrimaryForeground: "#ffffff",
+    colorForeground: "#2b2620",
+    colorMutedForeground: "#675e52",
+    colorBackground: "#fffdf9",
+    colorInput: "#fffdf9",
+    colorInputForeground: "#2b2620",
+    colorDanger: "#ae302a",
+    colorSuccess: "#216a39",
+    borderRadius: "10px",
+    fontFamily: "var(--font-source-sans)",
+  },
+};
 
 export const metadata: Metadata = {
   title: "Trade Journal",
@@ -25,31 +43,35 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
+    <ClerkProvider appearance={clerkAppearance}>
       <html
         lang="en"
-        className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+        className={`${sourceSans.variable} ${sourceSerif.variable} h-full antialiased`}
       >
-        <body className="min-h-full flex flex-col bg-gray-50 text-gray-900">
-          <header className="border-b bg-white">
-            <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-              <Link href="/" className="font-semibold">
+        <body className="flex min-h-full flex-col">
+          <header className="border-b bg-surface">
+            <div className="mx-auto flex max-w-[1056px] flex-wrap items-center justify-between gap-x-4 px-4 py-2">
+              <Link href="/" className="font-serif text-lg font-bold">
                 Trade Journal
               </Link>
-              <nav className="flex items-center gap-4 text-sm">
+              <nav className="flex min-h-11 items-center gap-6 text-sm">
                 <Show when="signed-in">
-                  <Link href="/dashboard">Dashboard</Link>
-                  <Link href="/trades">Trades</Link>
-                  <Link href="/trades/new">Add Trade</Link>
+                  <NavLink href="/dashboard">Dashboard</NavLink>
+                  <NavLink href="/trades">Trades</NavLink>
+                  <NavLink href="/trades/new">Add Trade</NavLink>
                   <UserButton />
                 </Show>
                 <Show when="signed-out">
-                  <SignInButton mode="modal" />
+                  <SignInButton mode="modal">
+                    <button type="button" className="btn">
+                      Sign in
+                    </button>
+                  </SignInButton>
                 </Show>
               </nav>
             </div>
           </header>
-          <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
+          <main className="mx-auto w-full max-w-[1056px] flex-1 px-4 py-7">
             {children}
           </main>
         </body>

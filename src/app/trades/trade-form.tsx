@@ -5,7 +5,7 @@ import DateInput from "@/components/date-input";
 
 function Required() {
   return (
-    <span className="text-red-600" aria-hidden="true">
+    <span className="text-loss" aria-hidden="true">
       {" "}
       *
     </span>
@@ -32,9 +32,9 @@ export default function TradeForm({
   action: (formData: FormData) => void;
 }) {
   return (
-    <form action={action} className="flex max-w-lg flex-col gap-4">
-      <p className="text-xs text-gray-500">
-        <span className="text-red-600">*</span> Required
+    <form action={action} className="card flex max-w-xl flex-col gap-4 p-6">
+      <p className="text-xs text-muted">
+        <span className="text-loss">*</span> Required
       </p>
 
       <div className="grid grid-cols-2 gap-4">
@@ -50,7 +50,7 @@ export default function TradeForm({
             spellCheck={false}
             defaultValue={trade?.ticker}
             placeholder="AAPL"
-            className="rounded border px-3 py-2 uppercase"
+            className="field uppercase"
           />
         </label>
         <label className="flex flex-col gap-1 text-sm">
@@ -61,7 +61,7 @@ export default function TradeForm({
           <select
             name="side"
             defaultValue={trade?.side ?? "long"}
-            className="rounded border px-3 py-2"
+            className="field"
           >
             <option value="long">Long</option>
             <option value="short">Short</option>
@@ -138,7 +138,7 @@ export default function TradeForm({
           name="notes"
           rows={4}
           defaultValue={trade?.notes ?? ""}
-          className="rounded border px-3 py-2"
+          className="field"
         />
       </label>
 
@@ -146,10 +146,7 @@ export default function TradeForm({
         existingUrl={trade && hasScreenshot ? `/trades/${trade.id}/screenshot` : undefined}
       />
 
-      <button
-        type="submit"
-        className="rounded bg-gray-900 px-4 py-2 text-white"
-      >
+      <button type="submit" className="btn btn-primary">
         {trade ? "Save changes" : "Add trade"}
       </button>
     </form>

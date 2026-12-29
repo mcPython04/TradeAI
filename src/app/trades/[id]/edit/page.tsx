@@ -21,7 +21,7 @@ export default async function EditTradePage({
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-xl font-semibold">Edit Trade</h1>
+      <h1 className="page-title">Edit Trade</h1>
       <TradeForm trade={trade} hasScreenshot={hasScreenshot} action={action} />
     </div>
   );

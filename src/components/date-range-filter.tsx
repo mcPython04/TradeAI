@@ -92,7 +92,7 @@ export default function DateRangeFilter() {
         <button
           type="button"
           onClick={() => (open ? setOpen(false) : openPicker())}
-          className="rounded border bg-white px-3 py-2 text-sm"
+          className="btn"
         >
           {label}
         </button>
@@ -100,7 +100,7 @@ export default function DateRangeFilter() {
           <button
             type="button"
             onClick={() => setRange(undefined, undefined)}
-            className="rounded border px-3 py-2 text-sm text-gray-600"
+            className="btn text-muted"
           >
             Clear
           </button>
@@ -110,12 +110,12 @@ export default function DateRangeFilter() {
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 z-50 mt-2 w-72 rounded border bg-white p-4 shadow-lg">
+          <div className="card popover fixed inset-x-4 z-50 mt-2 p-4 sm:absolute sm:left-auto sm:right-0 sm:w-72">
             <div className="mb-3 flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => goToMonth(-1)}
-                className="rounded border px-2 py-1 text-xs"
+                className="btn btn-sm"
                 aria-label="Previous month"
               >
                 &larr;
@@ -126,14 +126,14 @@ export default function DateRangeFilter() {
               <button
                 type="button"
                 onClick={() => goToMonth(1)}
-                className="rounded border px-2 py-1 text-xs"
+                className="btn btn-sm"
                 aria-label="Next month"
               >
                 &rarr;
               </button>
             </div>
 
-            <div className="grid grid-cols-7 gap-1 text-center text-xs text-gray-400">
+            <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted">
               {WEEKDAY_LABELS.map((label) => (
                 <div key={label}>{label}</div>
               ))}
@@ -160,12 +160,12 @@ export default function DateRangeFilter() {
                         type="button"
                         onClick={() => handleDayClick(cell.date!)}
                         onMouseEnter={() => setHoverDate(cell.date)}
-                        className={`h-8 rounded text-xs ${
+                        className={`h-8 cursor-pointer rounded-lg text-xs ${
                           isEndpoint
-                            ? "bg-gray-900 text-white"
+                            ? "bg-accent text-white"
                             : isInRange
-                              ? "bg-gray-100"
-                              : "hover:bg-gray-100"
+                              ? "bg-hover"
+                              : "hover:bg-hover"
                         }`}
                       >
                         {cell.dayOfMonth}

@@ -40,7 +40,7 @@ export default function NumericInput({
       onChange={(e) => setValue(sanitize(e.target.value, allowNegative))}
       pattern={allowNegative ? "-?(\\d+\\.?\\d*|\\.\\d+)" : "(\\d+\\.?\\d*|\\.\\d+)"}
       title={allowNegative ? "Enter a number, e.g. 250 or -75.5" : "Enter a number, e.g. 12.5"}
-      className="rounded border px-3 py-2"
+      className="field"
     />
   );
 }
