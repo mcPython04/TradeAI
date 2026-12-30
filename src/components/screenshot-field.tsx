@@ -125,22 +125,22 @@ export default function ScreenshotField({ existingUrl }: { existingUrl?: string 
             <img
               src={shownUrl}
               alt="Trade screenshot"
-              className="max-h-80 w-full rounded border bg-white object-contain"
+              className="max-h-80 w-full rounded-lg border bg-surface object-contain"
             />
           </a>
-          <div className="flex items-center gap-3 text-xs text-gray-500">
+          <div className="flex items-center gap-3 text-xs text-muted">
             {file && <span>New image ({formatSize(file.size)})</span>}
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="underline"
+              className="cursor-pointer text-accent underline"
             >
               Replace
             </button>
             <button
               type="button"
               onClick={() => (file ? clearPending() : setRemoveSaved(true))}
-              className="text-red-600 underline"
+              className="cursor-pointer text-loss underline"
             >
               {file ? "Discard new image" : "Remove"}
             </button>
@@ -167,8 +167,8 @@ export default function ScreenshotField({ existingUrl }: { existingUrl?: string 
             setDragging(false);
             void handleFile(e.dataTransfer.files[0]);
           }}
-          className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded border-2 border-dashed px-4 py-8 text-center text-gray-500 ${
-            dragging ? "border-gray-900 bg-gray-100" : "border-gray-300 bg-white"
+          className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-card border-2 border-dashed px-4 py-8 text-center text-muted ${
+            dragging ? "border-accent bg-hover" : "border-field bg-surface"
           }`}
         >
           <span>{busy ? "Processing…" : "Drag & drop a screenshot, click to browse, or paste"}</span>
@@ -176,7 +176,7 @@ export default function ScreenshotField({ existingUrl }: { existingUrl?: string 
         </div>
       )}
 
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {error && <p className="text-xs text-loss">{error}</p>}
     </div>
   );
 }

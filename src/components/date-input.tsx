@@ -25,7 +25,7 @@ export default function DateInput({
       onChange={(e) =>
         setEmpty(!e.currentTarget.value && !e.currentTarget.validity.badInput)
       }
-      className={`rounded border border-gray-900 px-3 py-2 ${empty && !focused ? "text-transparent" : ""}`}
+      className={`field ${empty && !focused ? "text-transparent" : ""}`}
     />
   );
 }

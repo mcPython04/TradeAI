@@ -33,13 +33,28 @@ function formatStatValue(id: StatCardId, stats: TradeStats): string {
   }
 }
 
-function StatCard({ label, value }: { label: string; value: string }) {
+function StatCard({
+  label,
+  value,
+  tone = "",
+}: {
+  label: string;
+  value: string;
+  tone?: string;
+}) {
   return (
-    <div className="rounded border bg-white p-4">
-      <div className="text-xs uppercase text-gray-500">{label}</div>
-      <div className="mt-1 text-2xl font-semibold">{value}</div>
+    <div className="card p-3 sm:px-5 sm:py-4">
+      <div className="eyebrow">{label}</div>
+      <div className={`mt-1 text-xl font-semibold tabular-nums sm:text-[28px] ${tone}`}>
+        {value}
+      </div>
     </div>
   );
+}
+
+function totalPnlTone(pnl: number) {
+  if (pnl === 0) return "";
+  return pnl > 0 ? "text-profit" : "text-loss";
 }
 
 export default function StatCardsRow({ stats }: { stats: TradeStats }) {
@@ -47,10 +62,19 @@ export default function StatCardsRow({ stats }: { stats: TradeStats }) {
   const cards = STAT_CARD_DEFS.filter((def) => selected.includes(def.id));
 
   return (
-    <div className={`grid gap-4 ${GRID_COLS_CLASS[cards.length] ?? "grid-cols-4"}`}>
-      {cards.map((def) => (
-        <StatCard key={def.id} label={def.label} value={formatStatValue(def.id, stats)} />
-      ))}
+    <div className="overflow-x-auto">
+      <div
+        className={`grid min-w-[560px] gap-4 ${GRID_COLS_CLASS[cards.length] ?? "grid-cols-4"}`}
+      >
+        {cards.map((def) => (
+          <StatCard
+            key={def.id}
+            label={def.label}
+            value={formatStatValue(def.id, stats)}
+            tone={def.id === "totalPnl" ? totalPnlTone(stats.totalPnl) : undefined}
+          />
+        ))}
+      </div>
     </div>
   );
 }

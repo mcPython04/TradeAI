@@ -1,7 +1,7 @@
 import { auth } from "@clerk/nextjs/server";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { formatNumber } from "@/lib/format";
+import { formatNumber, pnlTone } from "@/lib/format";
 import { getTradeById, tradeHasScreenshot, tradePnl } from "@/lib/trades";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -19,8 +19,8 @@ function formatTimestamp(date: Date) {
 function Detail({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs uppercase text-gray-500">{label}</dt>
-      <dd className="mt-1 text-sm font-medium">{value}</dd>
+      <dt className="eyebrow">{label}</dt>
+      <dd className="mt-1 font-semibold tabular-nums">{value}</dd>
     </div>
   );
 }
@@ -42,34 +42,32 @@ export default async function TradeDetailPage({
   const hasScreenshot = await tradeHasScreenshot(trade.id);
   const screenshotUrl = `/trades/${trade.id}/screenshot`;
   const pnl = tradePnl(trade);
-  const pnlColor =
-    pnl === null ? "text-gray-400" : pnl >= 0 ? "text-green-600" : "text-red-600";
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
       <div className="flex items-end justify-between">
         <div className="flex flex-col gap-2">
-          <Link href="/trades" className="text-sm text-gray-500 hover:underline">
+          <Link href="/trades" className="text-sm text-muted hover:underline">
             &larr; Back to Trades
           </Link>
-          <h1 className="text-xl font-semibold">
+          <h1 className="page-title">
             {trade.ticker}{" "}
-            <span className="text-sm font-normal capitalize text-gray-500">
+            <span className="font-sans text-sm font-normal capitalize text-muted">
               {trade.side}
             </span>
           </h1>
         </div>
         <Link
           href={`/trades/${trade.id}/edit`}
-          className="rounded bg-gray-900 px-4 py-2 text-sm text-white"
+          className="btn btn-primary"
         >
           Edit
         </Link>
       </div>
 
-      <div className="rounded border bg-white p-4">
-        <div className="text-xs uppercase text-gray-500">P&amp;L</div>
-        <div className={`mt-1 text-2xl font-semibold ${pnlColor}`}>
+      <div className="card p-5">
+        <div className="eyebrow">P&amp;L</div>
+        <div className={`mt-1 text-3xl font-semibold tabular-nums ${pnlTone(pnl)}`}>
           {pnl === null ? "open" : pnl.toFixed(2)}
         </div>
 
@@ -88,26 +86,26 @@ export default async function TradeDetailPage({
         </dl>
       </div>
 
-      <section className="rounded border bg-white p-4">
-        <h2 className="text-xs uppercase text-gray-500">Notes</h2>
+      <section className="card p-5">
+        <h2 className="eyebrow">Notes</h2>
         <p className="mt-2 whitespace-pre-wrap break-words text-sm">
           {trade.notes || "—"}
         </p>
       </section>
 
-      <section className="rounded border bg-white p-4">
-        <h2 className="text-xs uppercase text-gray-500">Screenshot</h2>
+      <section className="card p-5">
+        <h2 className="eyebrow">Screenshot</h2>
         {hasScreenshot ? (
           <a href={screenshotUrl} target="_blank" rel="noreferrer" className="mt-2 block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={screenshotUrl} alt="Trade screenshot" className="w-full rounded border" />
+            <img src={screenshotUrl} alt="Trade screenshot" className="w-full rounded-lg border" />
           </a>
         ) : (
-          <p className="mt-2 text-sm text-gray-500">No screenshot</p>
+          <p className="mt-2 text-sm text-muted">No screenshot</p>
         )}
       </section>
 
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-muted">
         Added {formatTimestamp(trade.createdAt)} · Last updated{" "}
         {formatTimestamp(trade.updatedAt)}
       </p>

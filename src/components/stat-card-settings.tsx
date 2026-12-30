@@ -35,7 +35,7 @@ export default function StatCardSettings() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="rounded border bg-white px-3 py-2 text-sm"
+        className="btn"
       >
         Customize
       </button>
@@ -43,8 +43,8 @@ export default function StatCardSettings() {
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 z-50 mt-2 w-56 rounded border bg-white p-4 shadow-lg">
-            <div className="mb-2 text-xs text-gray-500">
+          <div className="card popover absolute right-0 z-50 mt-2 w-56 p-4">
+            <div className="mb-2 text-xs text-muted">
               Choose {MIN_STAT_CARDS}–{MAX_STAT_CARDS} stat cards
             </div>
             <div className="flex flex-col gap-2">
@@ -55,11 +55,12 @@ export default function StatCardSettings() {
                   <label
                     key={id}
                     className={`flex items-center gap-2 text-sm ${
-                      disabled ? "text-gray-300" : "text-gray-700"
+                      disabled ? "text-faint" : "text-ink"
                     }`}
                   >
                     <input
                       type="checkbox"
+                      className="size-4 accent-accent"
                       checked={isSelected}
                       disabled={disabled}
                       onChange={() => toggle(id)}

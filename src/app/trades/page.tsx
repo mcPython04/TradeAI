@@ -2,7 +2,7 @@ import { auth } from "@clerk/nextjs/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import DateRangeFilter from "@/components/date-range-filter";
-import { formatNumber } from "@/lib/format";
+import { formatNumber, pnlTone } from "@/lib/format";
 import { getTrades, tradePnl } from "@/lib/trades";
 import { deleteTrade } from "./actions";
 
@@ -19,80 +19,72 @@ export default async function TradesPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Trades</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="page-title">Trades</h1>
         <div className="flex items-center gap-3">
           <DateRangeFilter />
-          <Link
-            href="/trades/new"
-            className="rounded bg-gray-900 px-4 py-2 text-sm text-white"
-          >
+          <Link href="/trades/new" className="btn btn-primary">
             Add Trade
           </Link>
         </div>
       </div>
 
       {trades.length === 0 ? (
-        <p className="text-sm text-gray-500">
+        <p className="card p-6 text-sm text-muted">
           No trades in this range yet.
         </p>
       ) : (
-        <table className="w-full border-collapse overflow-hidden rounded border bg-white text-sm">
-          <thead className="bg-gray-100 text-left">
+        <div className="overflow-x-auto">
+        <table className="data-table min-w-[820px]">
+          <thead>
             <tr>
-              <th className="px-3 py-2">Ticker</th>
-              <th className="px-3 py-2">Side</th>
-              <th className="px-3 py-2">Qty</th>
-              <th className="px-3 py-2">Entry</th>
-              <th className="px-3 py-2">Exit</th>
-              <th className="px-3 py-2">Entry Date</th>
-              <th className="px-3 py-2">P&amp;L</th>
-              <th className="px-3 py-2" />
+              <th>Ticker</th>
+              <th>Side</th>
+              <th>Qty</th>
+              <th>Entry</th>
+              <th>Exit</th>
+              <th>Entry Date</th>
+              <th>P&amp;L</th>
+              <th />
             </tr>
           </thead>
           <tbody>
             {trades.map((trade) => {
               const pnl = tradePnl(trade);
               return (
-                <tr key={trade.id} className="border-t">
-                  <td className="px-3 py-2 font-medium">
+                <tr key={trade.id}>
+                  <td className="font-semibold">
                     <Link href={`/trades/${trade.id}`} className="hover:underline">
                       {trade.ticker}
                     </Link>
                   </td>
-                  <td className="px-3 py-2 capitalize">{trade.side}</td>
-                  <td className="px-3 py-2">{formatNumber(trade.quantity)}</td>
-                  <td className="px-3 py-2">
+                  <td className="capitalize text-muted">{trade.side}</td>
+                  <td>{formatNumber(trade.quantity)}</td>
+                  <td>
                     {trade.entryPrice ? formatNumber(trade.entryPrice) : "—"}
                   </td>
-                  <td className="px-3 py-2">
+                  <td>
                     {trade.exitPrice ? formatNumber(trade.exitPrice) : "—"}
                   </td>
-                  <td className="px-3 py-2">
+                  <td>
                     {trade.entryDate.toISOString().slice(0, 10)}
                   </td>
                   <td
-                    className={`px-3 py-2 font-medium ${
-                      pnl === null
-                        ? "text-gray-400"
-                        : pnl >= 0
-                          ? "text-green-600"
-                          : "text-red-600"
-                    }`}
+                    className={`font-semibold ${pnlTone(pnl)}`}
                   >
                     {pnl === null ? "open" : pnl.toFixed(2)}
                   </td>
-                  <td className="px-3 py-2 text-right">
-                    <div className="flex justify-end gap-2">
+                  <td>
+                    <div className="flex justify-end gap-3.5">
                       <Link
                         href={`/trades/${trade.id}`}
-                        className="text-gray-600 hover:underline"
+                        className="text-accent hover:underline"
                       >
                         View
                       </Link>
                       <Link
                         href={`/trades/${trade.id}/edit`}
-                        className="text-gray-600 hover:underline"
+                        className="text-muted hover:underline"
                       >
                         Edit
                       </Link>
@@ -100,7 +92,7 @@ export default async function TradesPage({
                         <input type="hidden" name="id" value={trade.id} />
                         <button
                           type="submit"
-                          className="text-red-600 hover:underline"
+                          className="cursor-pointer text-loss hover:underline"
                         >
                           Delete
                         </button>
@@ -112,6 +104,7 @@ export default async function TradesPage({
             })}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   );
