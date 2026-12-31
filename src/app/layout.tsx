@@ -33,7 +33,7 @@ const clerkAppearance = {
 };
 
 export const metadata: Metadata = {
-  title: "Trade Journal",
+  title: "zenTrade",
   description: "Log trades and track your P&L.",
 };
 
@@ -56,7 +56,7 @@ export default function RootLayout({
           <header className="border-b bg-surface">
             <div className="mx-auto flex max-w-[1056px] flex-wrap items-center justify-between gap-x-4 px-4 py-2">
               <Link href="/" className="font-serif text-lg font-bold">
-                Trade Journal
+                zenTrade
               </Link>
               <nav className="flex min-h-11 items-center gap-6 text-sm">
                 <Show when="signed-in">

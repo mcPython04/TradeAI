@@ -1,4 +1,4 @@
-# Trade Journal
+# zenTrade
 
 Log trades, track P&L, and filter your history by date range.
 

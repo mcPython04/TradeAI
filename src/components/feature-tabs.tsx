@@ -83,7 +83,7 @@ export default function FeatureTabs({ features }: { features: Feature[] }) {
     <div className="flex flex-col gap-6">
       <div
         role="tablist"
-        aria-label="What Trade Journal does"
+        aria-label="What zenTrade does"
         onKeyDown={onKeyDown}
         className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:justify-center"
       >

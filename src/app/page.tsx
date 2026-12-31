@@ -86,7 +86,7 @@ export default async function Home() {
           Know how you really trade
         </h1>
         <p className="max-w-xl text-lg text-muted">
-          Trade Journal keeps every trade, its result and your notes in one
+          zenTrade keeps every trade, its result and your notes in one
           place, so you can see what is working and what is not.
         </p>
         <SignUpActions />
